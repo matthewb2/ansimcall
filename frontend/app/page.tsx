@@ -65,6 +65,16 @@ export default function Home() {
           ))}
         </div>
 
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => router.push(phone.trim() ? `/report?phone=${encodeURIComponent(phone.trim())}` : "/report")}
+            className="rounded-full border border-[#0b8cff]/25 bg-[#0b8cff]/5 px-6 py-3 text-sm font-semibold text-[#0b8cff] transition hover:bg-[#0b8cff]/10"
+          >
+            번호 제보하기
+          </button>
+        </div>
+
         <div className="mx-auto mt-14 grid max-w-2xl grid-cols-3 gap-4 text-center">
           {[
             { title: "스팸 판별", desc: "제보·패턴 기반 위험도 분석" },
