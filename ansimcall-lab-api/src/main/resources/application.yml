@@ -1,37 +1,21 @@
 spring:
-  application:
-    name: ansimcall-lab-api
-  jackson:
-    time-zone: UTC
-    serialization:
-      write-dates-as-timestamps: false
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ansimcall}
+    username: ${DB_USER:${DB_USERNAME:ansimcall_user}}
+    password: ${DB_PASSWORD:change_me}
+    driver-class-name: org.postgresql.Driver
   jpa:
-    open-in-view: false
+    show-sql: true
     properties:
       hibernate:
-        jdbc:
-          time_zone: UTC
-    hibernate:
-      ddl-auto: validate
-  flyway:
-    enabled: true
-    locations: classpath:db/migration
-
-server:
-  port: 8080
+        format_sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
 
 ansimcall:
-  timezone: Asia/Seoul
-  briefing:
-    # regenerate briefing when new reports since last briefing reach this threshold
-    regenerate-report-threshold: 3
   llm:
     enabled: false
-    base-url: https://api.openai.com/v1
-    api-key: ${LLM_API_KEY:}
-    model: gpt-4o-mini
-    timeout-ms: 5000
-  jwt:
-    secret: ${JWT_SECRET:ansimcall-lab-dev-secret-change-this-in-production-32bytes-min}
-    access-token-expiry-seconds: 3600
-    refresh-token-expiry-seconds: 1209600
