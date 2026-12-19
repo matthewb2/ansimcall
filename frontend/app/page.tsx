@@ -16,7 +16,7 @@ export default function Home() {
 
   return (
     <main className="flex min-h-[calc(100vh-65px)] items-center justify-center px-4">
-      <div className="w-full max-w-3xl -mt-20">
+      <div className="w-full max-w-3xl">
         <div className="mb-10 text-center">
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
             놓친 전화, <span className="text-[#0b8cff]">받아도 될까?</span>
